@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#47d655">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KrishiCo">
+<title>KrishiCo · কৃষিকো</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#47d655;--ink:#14220f;--mut:#3f4b35;--bg:#faf6ea;--card:#ffffff;--line:#cdc5a0;--dark:#1d2b12;--sage:#cdd68a;--sand:#e7cf85;--soft:#f3edd3;--ok:#1f7a3a;--warn:#b86e00}
+.frame{--lime:#47d655}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Anek Bangla','Inter',system-ui,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-0.15em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.hdr{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px}
+.logo .lm{width:34px;height:34px;border-radius:12px;background:var(--lime);border:2px solid var(--dark);display:grid;place-items:center;font-size:19px}
+.grow{flex:1}
+.lang{display:flex;border:2px solid var(--dark);border-radius:99px;overflow:hidden;font-size:14px;font-weight:600}
+.lang button{padding:5px 12px}
+.lang button.on{background:var(--dark);color:#fff}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);padding:4px 10px;border-radius:12px;min-width:64px}
+.tabs button .i{font-size:22px}
+.tabs button.on{color:var(--ink);background:var(--lime);border:2px solid var(--dark);padding:2px 8px}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 110px}
+.hero{background:linear-gradient(180deg,var(--sage),var(--sand));border-radius:0 0 32px 32px;padding:28px 20px 22px;text-align:center;border-bottom:2px solid var(--line)}
+.hero h1{font-size:30px;line-height:1.2;font-weight:700;margin:14px 0 8px}
+.hero p{color:var(--mut);font-size:16px;max-width:460px;margin:0 auto 16px;font-weight:500}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:#fff;border:2px solid var(--dark);border-radius:99px;padding:4px 12px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:0 auto}
+.trust div{background:#fff;border:2px solid var(--dark);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;font-size:14px}
+.trust div .i{font-size:22px;color:var(--ok)}
+.trust small{font-weight:500;color:var(--mut);font-size:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:12px}
+.card.hi{background:var(--soft);border-color:#b9ae7b}
+.card h3{font-size:17px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.lbl{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:6px;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.04em}
+.lbl.g{color:var(--ok)}
+.muted{color:var(--mut);font-size:14px;font-weight:500}
+.big{font-size:34px;font-weight:700;line-height:1.1}
+.btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--lime);color:var(--ink);border:2px solid var(--dark);border-radius:16px;padding:14px 18px;font-weight:700;font-size:17px;box-shadow:0 3px 0 var(--dark);margin:10px 0}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--dark)}
+.btn.ghost{background:#fff}
+.btn.sm{width:auto;padding:8px 14px;font-size:14px;margin:0;border-radius:12px;box-shadow:0 2px 0 var(--dark)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+.chip.on{background:var(--lime);border-color:var(--dark);color:var(--ink)}
+.row{display:flex;align-items:center;gap:10px}
+.sp{justify-content:space-between}
+.bar{height:14px;border-radius:99px;background:#e4dfc6;border:2px solid var(--dark);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);border-right:2px solid var(--dark)}
+.steps{display:flex;gap:6px;margin:6px 0 14px}
+.steps i{flex:1;height:8px;border-radius:99px;background:#d9d3b4;border:1.5px solid var(--dark)}
+.steps i.on{background:var(--lime)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top .bk{width:42px;height:42px;border-radius:14px;background:#fff;border:2px solid var(--dark);display:grid;place-items:center;font-size:20px}
+.top h2{font-size:21px;font-weight:700}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.qty button{width:44px;height:44px;border-radius:14px;background:var(--lime);border:2px solid var(--dark);display:grid;place-items:center;font-size:20px;box-shadow:0 2px 0 var(--dark)}
+.qty b{font-size:32px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1.5px dashed var(--line);font-weight:500}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:700}
+.neg{color:#9a2b1a}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;border:1.5px solid var(--dark);background:#fff3c4}
+.pill.g{background:#d8f7bd}
+.dot{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:20px;border:2px solid var(--dark);flex:none}
+.opt{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-weight:600;text-align:left;width:100%}
+.opt.on{border-color:var(--dark);background:#eefbd9}
+.opt .rd{width:20px;height:20px;border-radius:50%;border:2px solid var(--dark);display:grid;place-items:center;background:#fff;flex:none}
+.opt.on .rd{background:var(--lime)}
+.opt .rd i{width:8px;height:8px;border-radius:50%;background:var(--dark);display:none}
+.opt.on .rd i{display:block}
+.tl{position:relative;padding-left:34px}
+.tl .s{position:relative;padding:6px 0 16px}
+.tl .s:before{content:"";position:absolute;left:-23px;top:26px;bottom:-4px;width:3px;background:#d9d3b4}
+.tl .s:last-child:before{display:none}
+.tl .s .c{position:absolute;left:-34px;top:6px;width:24px;height:24px;border-radius:50%;border:2px solid var(--dark);background:#fff;display:grid;place-items:center;font-size:13px}
+.tl .s.done .c{background:var(--lime)}
+.tl .s.cur .c{background:#fff3c4}
+.tl .s.done:before{background:var(--dark)}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--dark);border-radius:14px;padding:11px 14px;color:var(--mut);font-weight:500;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 18px;border-radius:14px;font-weight:600;z-index:50;border:2px solid var(--lime)}
+.cols{display:block}
+@media(min-width:880px){
+ .tabs{position:static;border:0;background:none;padding:0;gap:6px;justify-content:center}
+ .tabs button{flex-direction:row;gap:8px;font-size:15px;min-width:0;padding:6px 14px}
+ .tabs button.on{padding:4px 12px}
+ .hdr{padding:12px 40px}
+ .wrap{max-width:1040px;padding:24px 40px 60px}
+ .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+ .hero{padding:48px 40px 34px;border-radius:0 0 40px 40px}
+ .hero h1{font-size:44px}
+ .land{max-width:1040px;margin:0 auto;padding:24px 40px 60px;display:grid;grid-template-columns:1.2fr 1fr;gap:0 24px;align-items:start}
+}
+.land{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+/* big targets and icons */
+.btn{min-height:64px;padding:16px 20px;font-size:19px;border-radius:18px}
+.btn .i{font-size:30px}
+.btn.sm{min-height:52px;padding:10px 16px;font-size:16px}
+.btn.sm .i{font-size:24px}
+.btn.role{min-height:88px;font-size:22px;justify-content:flex-start;padding:12px 18px}
+.btn.role .ri{width:60px;height:60px;border-radius:18px;background:#fff;border:2px solid var(--dark);display:grid;place-items:center;flex:none}
+.btn.role .ri .i{font-size:38px}
+.tabs button{min-height:62px;font-size:13px;justify-content:center}
+.tabs button .i{font-size:30px}
+.chip{min-height:48px;padding:10px 20px;font-size:17px}
+.qty button{width:60px;height:60px;border-radius:18px}
+.qty button .i{font-size:30px}
+.qty b{font-size:36px}
+.top .bk{width:54px;height:54px;border-radius:16px}
+.top .bk .i{font-size:28px}
+.lbl{font-size:14px}
+.lbl .i{font-size:22px}
+.card h3 .i{font-size:26px}
+.trust div .i{font-size:34px}
+.trust div{font-size:15px;padding:12px 6px}
+.dot{width:48px;height:48px;border-radius:14px;font-size:28px}
+.opt{min-height:64px;padding:12px 14px;font-size:17px;gap:12px}
+.opt .oi{width:44px;height:44px;border-radius:12px;background:var(--soft);border:2px solid var(--dark);display:grid;place-items:center;font-size:26px;flex:none}
+.opt .rd{width:24px;height:24px}
+.lang button{padding:8px 18px;font-size:16px;min-height:44px}
+.tl{padding-left:40px}
+.tl .s .c{width:30px;height:30px;left:-40px;font-size:16px}
+.tl .s:before{left:-26px;top:32px}
+.eyebrow .i{font-size:18px}
+.search{min-height:56px;font-size:17px}
+.search .i{font-size:24px}
+.kv{font-size:17px;padding:10px 0}
+.pill{font-size:14px;padding:4px 12px}
+.logo .lm{width:42px;height:42px;font-size:24px}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 12px}
+.ph .slot{aspect-ratio:1;border-radius:16px;border:2px dashed var(--dark);display:grid;place-items:center;color:var(--mut);font-size:34px;overflow:hidden;position:relative;background:#fff}
+.ph .slot img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .slot button{position:absolute;top:4px;right:4px;width:44px;height:44px;border-radius:12px;background:#fff;border:2px solid var(--dark);display:grid;place-items:center;font-size:22px}
+.thumb{width:56px;height:56px;border-radius:14px;object-fit:cover;border:2px solid var(--dark);flex:none}
+.vsw{display:none;align-items:center;gap:8px;border:2px solid var(--dark);background:#fff;border-radius:14px;padding:8px 14px;font-weight:700;font-size:15px;min-height:44px}
+.vsw .i{font-size:22px}
+@media(min-width:880px){.vsw{display:flex}}
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;background:#ebe5cc}
+.frame.live{pointer-events:auto;height:min(844px,calc(100vh - 100px))}
+.frame.live .scroll{overflow-y:auto}
+.frame.live .hdr{position:sticky;top:0}
+.frame.live .toast{display:block;position:absolute;bottom:92px}
+.frame .vsw{display:none}
+/* gallery */
+body.gal{background:#ebe5cc}
+.g-head{max-width:1300px;margin:0 auto;padding:24px 20px 4px}
+.g-head h1{font-size:26px}
+.g-grid{max-width:1300px;margin:0 auto;padding:12px 20px 60px;display:flex;flex-wrap:wrap;gap:26px}
+.fw{width:390px}
+.fw h4{font-size:16px;margin:0 0 2px}
+.fw p{font-size:13px;color:var(--mut);margin-bottom:8px}
+.frame{position:relative;transform:translateZ(0);width:390px;height:780px;overflow:hidden;background:var(--bg);border-radius:34px;border:3px solid var(--dark);box-shadow:0 10px 30px rgba(0,0,0,.18);pointer-events:none}
+.frame .scroll{height:100%;overflow:hidden}
+.frame .hdr{position:static}
+.frame .tabs{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);padding:6px 4px;gap:0;justify-content:space-around}
+.frame .tabs button{flex-direction:column;gap:2px;font-size:12px;min-width:64px;padding:4px 10px}
+.frame .tabs button.on{padding:2px 8px}
+.frame .hdr{padding:10px 16px}
+.frame .cols{display:block}
+.frame .wrap,.frame .land{max-width:none;padding:14px 14px 100px;display:block}
+.frame .hero{padding:22px 16px 18px}
+.frame .hero h1{font-size:27px}
+.frame .toast{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const D={
+brand:['KrishiCo','কৃষিকো'],
+t1:['Farm to buyer.','খামার থেকে ক্রেতা।'],
+t2:['Order before harvest.','ফসল তোলার আগেই অর্ডার।'],
+sub:['Pre order from nearby small farms. Fair price for farmers. Fresher food for you.','কাছের ছোট খামার থেকে আগাম অর্ডার। কৃষকের ন্যায্য দাম। আপনার জন্য তাজা খাবার।'],
+market:['Harvest to order marketplace','ফসল তোলার আগে অর্ডারের বাজার'],
+payHeld:['Pay held','টাকা জমা থাকে'],untilDel:['until delivery','হাতে পাওয়া পর্যন্ত'],
+backup:['Backup','বিকল্প খামার'],ifShort:['if short','ঘাটতি হলে'],
+nearby:['Nearby','কাছের'],thenWider:['then wider','তারপর আরও দূরে'],
+contAs:['Continue as','আপনি কে?'],iF:['I am a farmer','আমি কৃষক'],iB:['I am a buyer','আমি ক্রেতা'],
+how:['How it works','কীভাবে কাজ করে'],
+h1:['Farmer opens a harvest batch','কৃষক ফসলের ব্যাচ খোলেন'],
+h2:['Buyers pre order before cutoff','ক্রেতারা কাটঅফের আগে অর্ডার করেন'],
+h3:['Orders pooled, backup farm, pay on delivery','অর্ডার একসাথে হয়, বিকল্প খামার, হাতে পেয়ে টাকা ছাড়'],
+foot:['Local farms. Fair prices. Fresher food.','কাছের খামার। ন্যায্য দাম। তাজা খাবার।'],
+tOverview:['Overview','সারসংক্ষেপ'],tBatches:['Batches','ব্যাচ'],tBulk:['Bulk orders','বাল্ক অর্ডার'],tEarn:['Earnings','আয়'],
+tBrowse:['Browse harvests','ফসল দেখুন'],tMy:['My orders','আমার অর্ডার'],
+greet:['Assalamu alaikum','আসসালামু আলাইকুম'],glance:['Your farm, at a glance','আপনার খামার এক নজরে'],
+thisWeek:['This week','এই সপ্তাহে'],openBatch:['Open batch','খোলা ব্যাচ'],newBatchBtn:['Open a new batch','নতুন ব্যাচ খুলুন'],
+prog:['pre ordered · Cutoff Wed · Harvest Fri','আগাম অর্ডার · কাটঅফ বুধ · ফসল শুক্র'],
+tip:['Price tip','দামের পরামর্শ'],aiTag:['AI suggestion','এআই পরামর্শ'],
+reqs:['Crop requests','ফসলের অনুরোধ'],needs:['Lakeview Mess needs','লেকভিউ মেসের দরকার'],
+newBatch:['New batch','নতুন ব্যাচ'],crop:['Crop','ফসল'],yld:['Expected yield','সম্ভাব্য ফলন'],
+timing:['Timing','সময়'],cutoff:['Order cutoff','অর্ডার কাটঅফ'],hDay:['Harvest day','ফসল তোলার দিন'],
+wed:['Wednesday','বুধবার'],fri:['Friday','শুক্রবার'],sug:['Suggested price','প্রস্তাবিত দাম'],
+seeEarn:['See earnings','আয় দেখুন'],whyCut:['Why this cutoff','এই কাটঅফ কেন'],
+whyCutT:['Cutoff is Wednesday so nearby homes and Lakeview Mess can order before Friday harvest.','কাটঅফ বুধবার, যাতে কাছের বাসা ও লেকভিউ মেস শুক্রবারের ফসল তোলার আগে অর্ডার করতে পারে।'],
+netEst:['Estimated net if batch fills','ব্যাচ পূর্ণ হলে আনুমানিক নিট আয়'],gross:['Gross sales','মোট বিক্রি'],
+seeds:['Seeds and inputs','বীজ ও উপকরণ'],labor:['Labor','শ্রম'],transport:['Transport (pooled)','পরিবহন (একসাথে)'],
+fee:['Platform fee and loss buffer','প্ল্যাটফর্ম ফি ও ক্ষতির বাফার'],netF:['Net to farmer','কৃষকের নিট আয়'],
+publish:['Publish batch','ব্যাচ প্রকাশ করুন'],published:['Batch published','ব্যাচ প্রকাশ হয়েছে'],
+earnT:['Your earnings','আপনার আয়'],paid:['Paid out','পরিশোধিত'],pending:['Held until delivery','ডেলিভারি পর্যন্ত জমা'],
+nearB:['Nearby batches','কাছের ব্যাচ'],srch:['Search crop or farm','ফসল বা খামার খুঁজুন'],
+loc:['Local first · Khulna · within 15 km','আগে কাছের · খুলনা · ১৫ কিমির মধ্যে'],
+left:['left','বাকি'],pre:['Pre order','আগাম অর্ডার'],ready:['Ready today 4 to 6 PM','আজ বিকেল ৪টা থেকে ৬টা'],
+preT:['Pre order','আগাম অর্ডার'],qty:['Quantity','পরিমাণ'],pchk:['Price check','দাম যাচাই'],
+fair:['Fair for a pre order.','আগাম অর্ডারের জন্য ন্যায্য।'],several:['Filled from several farms','কয়েকটি খামার থেকে পূরণ'],
+bk:['Backup farm','বিকল্প খামার'],delOpt:['Delivery option','ডেলিভারির ধরন'],
+pick:['Pickup point (recommended)','পিকআপ পয়েন্ট (সুপারিশকৃত)'],farmC:['Farm collection','খামার থেকে সংগ্রহ'],shared:['Shared home delivery','যৌথ হোম ডেলিভারি'],
+heldN:['Payment held until you confirm delivery','আপনি ডেলিভারি নিশ্চিত না করা পর্যন্ত টাকা জমা থাকবে'],
+contPay:['Continue to payment','পেমেন্টে যান'],payT:['Payment','পেমেন্ট'],hold:['Amount to hold','জমা রাখার পরিমাণ'],
+payWith:['Pay with','যেভাবে দেবেন'],bkash:['bKash','বিকাশ'],nagad:['Nagad','নগদ'],cash:['Cash on pickup','পিকআপে নগদ'],
+sel:['Selected','নির্বাচিত'],tapSel:['Tap to select','বেছে নিন'],refund:['Refund rule','ফেরতের নিয়ম'],
+refundT:['If produce is not as described, report within 24 hours of delivery. Held payment returns to you.','ফসল বর্ণনা অনুযায়ী না হলে ডেলিভারির ২৪ ঘণ্টার মধ্যে জানান। জমা টাকা আপনার কাছে ফেরত আসবে।'],
+holdWith:['Hold','জমা রাখুন'],withP:['with','দিয়ে'],
+status:['Order status','অর্ডারের অবস্থা'],sOrd:['Ordered','অর্ডার হয়েছে'],sPool:['Pool filled','পুল পূর্ণ'],sHar:['Harvest day','ফসল তোলার দিন'],
+sRdy:['Ready for pickup','পিকআপের জন্য প্রস্তুত'],sDel:['Delivered','পৌঁছেছে'],sRel:['Payment released','টাকা ছাড় হয়েছে'],
+impact:['Your impact','আপনার প্রভাব'],impT:['Supports better farm prices and less unsold harvest.','কৃষক ভালো দাম পান, অবিক্রীত ফসল কমে।'],
+done:['Done','শেষ'],bulkT:['Bulk order','বাল্ক অর্ডার'],buyFor:['Buying for','যার জন্য কিনছেন'],
+mess:['Mess','মেস'],shop:['Shop','দোকান'],rest:['Restaurant','রেস্টুরেন্ট'],
+delFri:['Delivery Friday · Local farms first','ডেলিভারি শুক্রবার · আগে কাছের খামার'],
+poolS:['Pool suggestion','পুল পরামর্শ'],matched:['Matched farms','মিলে যাওয়া খামার'],
+joined:['You joined this pool','আপনি এই পুলে যোগ দিয়েছেন'],more4:['4 more farms','আরও ৪টি খামার'],
+fromFarms:['pooled from 7 farms','৭টি খামার থেকে একসাথে'],
+kg:['kg','কেজি'],km:['km','কিমি'],perKg:['/kg','/কেজি'],
+cBrinjal:['Brinjal','বেগুন'],cChilli:['Chilli','মরিচ'],cLeafy:['Leafy greens','শাক'],
+demand:['Market demand','বাজারের চাহিদা'],mkt:['Market','বাজার'],edit:['You can edit this','আপনি বদলাতে পারেন'],
+demUp:['Demand rising nearby','কাছে চাহিদা বাড়ছে'],demDn:['Demand falling nearby','কাছে চাহিদা কমছে'],
+below:['below market','বাজারের চেয়ে কম'],
+nKarim:['Karim Mia','করিম মিয়া'],nNoorF:['Noor Farm','নূর খামার'],nNoorC:['Noor Collective','নূর কালেকটিভ'],
+nVillage:['Village Group B','গ্রাম গ্রুপ বি'],nRuma:['Ruma Begum','রুমা বেগম'],nMess:['Lakeview Mess','লেকভিউ মেস'],
+appView:['App view','অ্যাপ ভিউ'],webView:['Web view','ওয়েব ভিউ'],
+photos:['Produce photos','ফসলের ছবি'],camera:['Take photo','ছবি তুলুন'],gallery:['From gallery','গ্যালারি থেকে'],photoHint:['Clear photos help buyers trust the batch. Up to 3 photos.','পরিষ্কার ছবি ক্রেতার আস্থা বাড়ায়। সর্বোচ্চ ৩টি ছবি।'],
+sample:['Sample numbers for the prototype','প্রোটোটাইপের নমুনা সংখ্যা']
+};
+const BN='০১২৩৪৫৬৭৮৯';
+const S={lang:'bn',role:null,v:'landing',crop:'brinjal',qty:200,price:38,pay:'bkash',del:'pick',joined:false,pub:false,photos:[],app:false,stage:2,hist:[],toast:''};
+const t=k=>D[k]?D[k][S.lang==='bn'?1:0]:k;
+const dg=s=>S.lang==='bn'?String(s).replace(/\d/g,d=>BN[d]):String(s);
+const num=n=>dg(Math.round(n).toLocaleString('en-US'));
+const tk=n=>'৳'+num(n);
+const P={
+ home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',
+ box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+ users:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-4 3-6 6-6s5.5 2 6 6M15 14c3 0 5 1.5 6 5"/>',
+ wallet:'<path d="M4 7h15a1 1 0 011 1v10a1 1 0 01-1 1H5a2 2 0 01-2-2V6a2 2 0 012-2h12"/><circle cx="16" cy="13" r="1.2"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ leaf:'<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-5 6-8 10-10"/>',
+ shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ pin:'<path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',check:'<path d="M5 12l5 5 9-10"/>',
+ truck:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+ ai:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/>',
+ refund:'<path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
+};
+const ic=n=>'<svg class="i" viewBox="0 0 24 24">'+P[n]+'</svg>';
+const CR={brinjal:{m:50,d:.28,c:'#7b3f9e',n:'cBrinjal'},chilli:{m:120,d:-.06,c:'#c8402f',n:'cChilli'},leafy:{m:22,d:-.11,c:'#2f8f44',n:'cLeafy'}};
+const disc=k=>.30-.2*CR[k].d;
+const aiP=k=>Math.round(CR[k].m*(1-disc(k)));
+const discPct=k=>Math.round((1-aiP(k)/CR[k].m)*100);
+function costs(q,p){const g=q*p;const se=Math.round(2.4*q),la=Math.round(1.8*q),tr=Math.round(1.1*q),fe=Math.round(.0395*g);return{g,se,la,tr,fe,net:g-se-la-tr-fe}}
+const cname=k=>t(CR[k].n);
+function thumb(k,use){return (use!==false&&S.pub&&S.photos[0])?'<img class="thumb" alt="" src="'+S.photos[0]+'">':dotc(k)}
+function photoCard(){return '<div class="card"><div class="lbl">'+ic('camera')+t('photos')+'</div><div class="ph">'+[0,1,2].map(i=>S.photos[i]?'<div class="slot"><img alt="" src="'+S.photos[i]+'"><button onclick="delPhoto('+i+')">'+ic('x')+'</button></div>':'<div class="slot">'+ic('image')+'</div>').join('')+'</div><div class="row" style="gap:10px"><button class="btn" style="margin:0;flex:1;font-size:16px;padding:12px 8px" onclick="document.getElementById(\'fcam\').click()">'+ic('camera')+t('camera')+'</button><button class="btn ghost" style="margin:0;flex:1;font-size:16px;padding:12px 8px" onclick="document.getElementById(\'fgal\').click()">'+ic('image')+t('gallery')+'</button></div><div class="muted" style="margin-top:8px">'+t('photoHint')+'</div><input id="fcam" type="file" accept="image/*" capture="environment" hidden onchange="pickPhoto(event)"><input id="fgal" type="file" accept="image/*" multiple hidden onchange="pickPhoto(event)"></div>'}
+function dotc(k){return '<span class="dot" style="background:'+CR[k].c+'">'+ic('leaf')+'</span>'}
+function ttl(title,bk){return '<div class="top">'+(bk?'<button class="bk" onclick="back()">'+ic('back')+'</button>':'')+'<h2>'+title+'</h2></div>'}
+function steps(n){return '<div class="steps">'+[1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>'}
+const V={};
+V.landing=()=>'<div class="hero"><span class="eyebrow">'+ic('leaf')+t('market')+'</span><h1>'+t('t1')+'<br>'+t('t2')+'</h1><p>'+t('sub')+'</p>'
+ +'<div class="trust"><div>'+ic('shield')+t('payHeld')+'<small>'+t('untilDel')+'</small></div><div>'+ic('star')+t('backup')+'<small>'+t('ifShort')+'</small></div><div>'+ic('pin')+t('nearby')+'<small>'+t('thenWider')+'</small></div></div></div>'
+ +'<div class="land"><div><div class="lbl" style="margin-top:18px">'+t('contAs')+'</div>'
+ +'<button class="btn role" onclick="enter(\'farmer\')"><span class="ri">'+ic('leaf')+'</span>'+t('iF')+'</button><button class="btn role" onclick="enter(\'buyer\')"><span class="ri">'+ic('users')+'</span>'+t('iB')+'</button></div>'
+ +'<div class="card" style="margin-top:18px"><h3>'+t('how')+'</h3>'
+ +[['h1','leaf'],['h2','clock'],['h3','truck']].map((x,i)=>'<div class="row" style="padding:7px 0"><span class="dot" style="background:var(--lime);color:var(--ink);width:32px;height:32px;font-weight:700;font-size:15px">'+dg(i+1)+'</span><span style="flex:1;font-weight:500">'+t(x[0])+'</span>'+ic(x[1])+'</div>').join('')+'</div></div>';
+V.farmerHome=()=>{const k='brinjal';return '<div class="muted">'+t('greet')+'</div>'+ttl(t('nKarim'))
+ +'<div class="card hi"><div class="lbl">'+ic('wallet')+t('thisWeek')+'</div><div class="big">'+tk(4820)+'</div><div class="muted">'+t('glance')+'</div></div>'
+ +'<div class="card"><div class="lbl">'+ic('box')+t('openBatch')+'</div><div class="row sp"><div class="row">'+thumb(k)+'<b style="font-size:18px">'+cname(k)+' · '+num(120)+' '+t('kg')+'</b></div><span class="pill g">'+num(60)+'%</span></div>'
+ +'<div class="bar" style="margin:10px 0 6px"><i style="width:60%"></i></div><div class="muted">'+num(60)+'% '+t('prog')+'</div></div>'
+ +'<div class="card hi"><div class="lbl g">'+ic('ai')+t('tip')+'</div><div style="font-weight:600">'+t('demUp')+'. '+t('sug')+' '+tk(aiP(k))+t('perKg')+' ('+t('mkt')+' '+tk(CR[k].m)+').</div></div>'
+ +'<div class="card"><div class="lbl">'+ic('users')+t('reqs')+'</div><div class="row sp"><div><b>'+t('needs')+'</b><div class="muted">'+num(500)+' '+t('kg')+' '+cname(k)+'</div></div><button class="btn sm" onclick="tab(\'bulkPool\')">'+ic('trend')+t('tBulk')+'</button></div></div>'
+ +'<button class="btn" onclick="go(\'openBatch\')">'+ic('plus')+t('newBatchBtn')+'</button>'};
+V.batches=()=>ttl(t('tBatches'))+'<div class="card"><div class="row sp"><div class="row">'+thumb('brinjal')+'<div><b>'+cname('brinjal')+' · '+num(120)+' '+t('kg')+'</b><div class="muted">'+t('cutoff')+': '+t('wed')+'</div></div></div><span class="pill g">'+t('openBatch')+'</span></div></div><button class="btn" onclick="go(\'openBatch\')">'+ic('plus')+t('newBatchBtn')+'</button>'+(S.pub?'<div class="card hi"><b>'+t('published')+'</b><div class="muted">'+cname(S.crop)+' · '+num(S.qty)+' '+t('kg')+' · '+tk(S.price)+t('perKg')+'</div></div>':'');
+V.earnings=()=>{const c=costs(200,38);return ttl(t('earnT'))+'<div class="card hi"><div class="lbl">'+ic('wallet')+t('paid')+'</div><div class="big">'+tk(4820)+'</div></div><div class="card"><div class="lbl">'+ic('clock')+t('pending')+'</div><div class="big">'+tk(c.net)+'</div><div class="muted">'+cname('brinjal')+' · '+num(200)+' '+t('kg')+'</div></div>'};
+V.openBatch=()=>{const k=S.crop,c=CR[k];S.price=S.price&&S.priceK===k?S.price:aiP(k);S.priceK=k;const p=S.price,cs=costs(S.qty,p);
+ return ttl(t('newBatch'),1)+steps(2)+'<div class="lbl">'+t('crop')+'</div><div class="chips" style="margin-bottom:12px">'+Object.keys(CR).map(x=>'<button class="chip '+(x===k?'on':'')+'" onclick="setCrop(\''+x+'\')">'+cname(x)+'</button>').join('')+'</div>'
+ +photoCard()+'<div class="card"><div class="lbl">'+t('yld')+'</div><div class="qty"><button onclick="qty(-20)">'+ic('minus')+'</button><b>'+num(S.qty)+' '+t('kg')+'</b><button onclick="qty(20)">'+ic('plus')+'</button></div></div>'
+ +'<div class="card"><div class="lbl">'+ic('clock')+t('timing')+'</div><div class="kv"><span>'+t('cutoff')+'</span><b>'+t('wed')+'</b></div><div class="kv"><span>'+t('hDay')+'</span><b>'+t('fri')+'</b></div></div>'
+ +'<div class="card hi"><div class="lbl g">'+ic('ai')+t('sug')+'</div><div class="big">'+tk(p)+' / '+t('kg')+'</div><div class="muted" style="margin:4px 0 8px">'+(c.d>0?t('demUp'):t('demDn'))+' · '+t('mkt')+' '+tk(c.m)+' · '+t('edit')+'</div>'
+ +'<div class="chips">'+[-4,0,4].map(d=>'<button class="chip '+(aiP(k)+d===p?'on':'')+'" onclick="setPrice('+(aiP(k)+d)+')">'+tk(aiP(k)+d)+'</button>').join('')+'</div></div>'
+ +'<div class="card"><div class="lbl">'+t('whyCut')+'</div><div class="muted">'+t('whyCutT')+'</div></div>'
+ +'<button class="btn" onclick="go(\'netIncome\')">'+t('seeEarn')+ic('trend')+'</button>'};
+V.netIncome=()=>{const cs=costs(S.qty,S.price);return ttl(t('seeEarn'),1)+steps(3)
+ +'<div class="card hi"><div class="lbl g">'+t('netEst')+'</div><div class="big">'+tk(cs.net)+'</div><div class="muted">'+num(S.qty)+' '+t('kg')+' × '+tk(S.price)+' · '+t('netF')+'</div></div>'
+ +'<div class="card"><div class="kv"><span>'+t('gross')+'</span><b>'+tk(cs.g)+'</b></div><div class="kv"><span>'+t('seeds')+'</span><b class="neg">−'+tk(cs.se)+'</b></div><div class="kv"><span>'+t('labor')+'</span><b class="neg">−'+tk(cs.la)+'</b></div><div class="kv"><span>'+t('transport')+'</span><b class="neg">−'+tk(cs.tr)+'</b></div><div class="kv"><span>'+t('fee')+'</span><b class="neg">−'+tk(cs.fe)+'</b></div><div class="kv" style="border-top:2px solid var(--dark)"><span><b>'+t('netF')+'</b></span><b>'+tk(cs.net)+'</b></div></div>'
+ +'<button class="btn" onclick="publish()">'+ic('check')+t('publish')+'</button>'};
+V.buyerBrowse=()=>{const L=[['nKarim',3,'brinjal',80],['nRuma',6,'chilli',40],['nVillage',4,'leafy',25]];
+ return '<div class="muted">'+t('greet')+'</div>'+ttl(t('nearB'))+'<div class="search">'+ic('search')+t('srch')+'</div><div class="muted" style="margin-bottom:10px">'+ic('pin')+' '+t('loc')+'</div><div class="cols">'
+ +L.map(x=>'<div class="card"><div class="row sp"><div class="row">'+thumb(x[2],x[0]==='nKarim')+'<div><b>'+t(x[0])+' · '+num(x[1])+' '+t('km')+'</b><div class="muted">'+cname(x[2])+' · '+tk(aiP(x[2]))+t('perKg')+'</div></div></div><span class="pill">'+num(x[3])+' '+t('kg')+' '+t('left')+'</span></div><div class="muted" style="margin:8px 0">'+ic('clock')+' '+t('ready')+'</div><button class="btn sm" style="width:100%" onclick="orderFrom(\''+x[2]+'\')">'+t('pre')+'</button></div>').join('')+'</div>'};
+V.orderPool=()=>{const k=S.bk||'brinjal',p=aiP(k);return ttl(t('preT'),1)
+ +'<div class="card"><div class="row">'+thumb(k,k==='brinjal')+'<div style="flex:1"><b style="font-size:19px">'+cname(k)+'</b><div class="muted">'+t('hDay')+' '+t('fri')+' · '+t('cutoff')+' '+t('wed')+'</div></div></div><div class="row sp" style="margin-top:8px"><span class="muted">'+t('qty')+'</span><b style="font-size:22px">'+num(40)+' '+t('kg')+'</b></div></div>'
+ +'<div class="card hi"><div class="lbl g">'+ic('ai')+t('pchk')+'</div><div style="font-weight:600">'+tk(p)+t('perKg')+' · '+num(discPct(k))+'% '+t('below')+' ('+tk(CR[k].m)+'). '+t('fair')+'</div></div>'
+ +'<div class="card"><h3>'+ic('users')+t('several')+'</h3><div class="kv"><span>'+ic('leaf')+' '+t('nKarim')+'</span><b>'+num(28)+' '+t('kg')+'</b></div><div class="kv"><span>'+ic('leaf')+' '+t('nNoorF')+'</span><b>'+num(12)+' '+t('kg')+'</b></div><div class="kv"><span>'+ic('shield')+' '+t('nRuma')+'</span><span class="pill">'+t('bk')+'</span></div></div>'
+ +'<div class="card"><div class="lbl">'+ic('truck')+t('delOpt')+'</div>'+[['pick','pick','pin'],['farm','farmC','leaf'],['home','shared','truck']].map(o=>'<button class="opt '+(S.del===o[0]?'on':'')+'" onclick="setDel(\''+o[0]+'\')"><span class="oi">'+ic(o[2])+'</span><span style="flex:1">'+t(o[1])+'</span><span class="rd"><i></i></span></button>').join('')+'</div>'
+ +'<div class="card hi row">'+ic('shield')+'<b style="font-weight:600">'+t('heldN')+'</b></div><button class="btn" onclick="go(\'paymentHeld\')">'+t('contPay')+ic('check')+'</button>'};
+V.paymentHeld=()=>{const k=S.bk||'brinjal',amt=40*aiP(k);const m={bkash:['bkash','phone'],nagad:['nagad','phone'],cash:['cash','wallet']};
+ return ttl(t('payT'),1)+'<div class="card hi"><div class="lbl">'+t('hold')+'</div><div class="big">'+tk(amt)+'</div><div class="muted">'+cname(k)+' · '+num(40)+' '+t('kg')+'</div></div>'
+ +'<div class="card"><div class="lbl">'+ic('wallet')+t('payWith')+'</div>'+Object.keys(m).map(x=>'<button class="opt '+(S.pay===x?'on':'')+'" onclick="setPay(\''+x+'\')"><span class="oi">'+ic(m[x][1])+'</span><span style="flex:1">'+t(m[x][0])+'<div class="muted">'+(S.pay===x?t('sel'):t('tapSel'))+'</div></span><span class="rd"><i></i></span></button>').join('')+'</div>'
+ +'<div class="card"><div class="lbl">'+ic('refund')+t('refund')+'</div><div class="muted">'+t('refundT')+'</div></div>'
+ +'<button class="btn" onclick="payNow()">'+ic('shield')+t('holdWith')+' '+tk(amt)+' '+t('withP')+' '+t(m[S.pay][0])+'</button>'};
+V.trackOrder=()=>{const st=[['sOrd','box'],['sPool','users'],['sHar','leaf'],['sRdy','pin'],['sDel','truck'],['sRel','wallet']];
+ return ttl(t('status'))+'<div class="card"><div class="row sp"><b>'+cname('brinjal')+' · '+num(40)+' '+t('kg')+'</b><span class="pill g">'+t('payHeld')+'</span></div><div class="muted">'+t('nKarim')+' · '+t('nNoorF')+'</div></div>'
+ +'<div class="card"><div class="tl">'+st.map((s,i)=>'<div class="s '+(i<S.stage?'done':i===S.stage?'cur':'')+'"><span class="c">'+(i<S.stage?ic('check'):ic(s[1]))+'</span><b style="font-size:17px">'+t(s[0])+'</b></div>').join('')+'</div></div>'
+ +'<div class="card hi"><div class="lbl g">'+ic('leaf')+t('impact')+'</div><div class="muted" style="color:var(--ink)">'+t('impT')+'</div></div>'
+ +'<button class="btn" onclick="advance()">'+ic('check')+t('done')+'</button>'};
+V.bulkPool=()=>{const have=S.joined?500:420;return ttl(t('bulkT'))+'<div class="card"><div class="lbl">'+t('buyFor')+'</div><div class="chips"><span class="chip on">'+t('mess')+'</span><span class="chip">'+t('shop')+'</span><span class="chip">'+t('rest')+'</span></div></div>'
+ +'<div class="card"><div class="muted">'+t('needs')+'</div><div class="big" style="margin:4px 0">'+num(500)+' '+t('kg')+' '+cname('brinjal')+'</div><div class="muted">'+t('delFri')+'</div>'
+ +'<div class="bar" style="margin:10px 0 6px"><i style="width:'+have/5+'%"></i></div><div class="muted">'+num(have)+' / '+num(500)+' '+t('kg')+' '+t('fromFarms')+'</div></div>'
+ +'<div class="card hi"><div class="lbl g">'+ic('ai')+t('poolS')+'</div><div style="font-weight:600">'+(S.joined?t('joined'):(S.lang==='bn'?'ঘাটতি ৮০ কেজি পূরণ করুন। বিকল্প: রুমা বেগম (৬ কিমি)। আনুমানিক নিট ৳২,৭২০।':'Add 80 kg to fill the gap. Backup: Ruma Begum (6 km). Est. net ৳2,720.'))+'</div></div>'
+ +'<div class="card"><h3>'+ic('users')+t('matched')+'</h3><div class="kv"><span>'+t('nKarim')+'</span><b>'+num(120)+' '+t('kg')+'</b></div><div class="kv"><span>'+t('nNoorC')+'</span><b>'+num(90)+' '+t('kg')+'</b></div><div class="kv"><span>'+t('nVillage')+'</span><b>'+num(110)+' '+t('kg')+'</b></div><div class="kv"><span>'+t('more4')+'</span><b>'+num(100)+' '+t('kg')+'</b></div>'+(S.joined?'<div class="kv"><span>'+t('nRuma')+'</span><b>'+num(80)+' '+t('kg')+'</b></div>':'')+'</div>'
+ +(S.joined?'':'<button class="btn" onclick="joinPool()">'+ic('users')+(S.lang==='bn'?'৮০ কেজি দিয়ে এই পুলে যোগ দিন':'Join this pool with 80 kg')+'</button>')};
+const TABS={farmer:[['farmerHome','home','tOverview'],['batches','box','tBatches'],['bulkPool','users','tBulk'],['earnings','wallet','tEarn']],buyer:[['buyerBrowse','search','tBrowse'],['bulkPool','users','tBulk'],['trackOrder','box','tMy']]};
+function nav(){if(!S.role)return '';const T=TABS[S.role];return '<nav class="tabs">'+T.map(x=>'<button class="'+(S.v===x[0]?'on':'')+'" onclick="tab(\''+x[0]+'\')">'+ic(x[1])+'<span>'+t(x[2])+'</span></button>').join('')+'</nav>'}
+let FR=false;
+function hdr(){return '<header class="hdr"><div class="logo"><span class="lm">'+ic('leaf')+'</span>'+t('brand')+'</div><div class="grow"></div>'+(S.role&&!FR?nav():'')+'<div class="grow"></div><button class="vsw" onclick="setApp(true)">'+ic('phone')+t('appView')+'</button><div class="lang"><button class="'+(S.lang==='en'?'on':'')+'" onclick="setLang(\'en\')">EN</button><button class="'+(S.lang==='bn'?'on':'')+'" onclick="setLang(\'bn\')">বাংলা</button></div></header>'}
+function page(){const body=V[S.v]();const wrapped=S.v==='landing'?body:'<div class="wrap">'+body+'</div>';return hdr()+wrapped+(S.toast?'<div class="toast">'+S.toast+'</div>':'')}
+function pageF(){FR=true;const s=hdr()+(S.v==='landing'?V[S.v]():'<div class="wrap">'+V[S.v]()+'</div>');FR=false;return s}
+function toastH(){return S.toast?'<div class="toast">'+S.toast+'</div>':''}
+function render(){if(/gallery/.test(location.hash))return gallery();document.body.classList.remove('gal');document.documentElement.lang=S.lang;
+ if(S.app&&innerWidth>=880){const sc=document.querySelector('.scroll'),st=sc?sc.scrollTop:0;document.getElementById('app').innerHTML='<div class="stage"><button class="btn sm" onclick="setApp(false)">'+ic('home')+t('webView')+'</button><div class="frame live"><div class="scroll">'+pageF()+'</div>'+nav()+toastH()+'</div></div>';const n=document.querySelector('.scroll');if(n)n.scrollTop=st}
+ else document.getElementById('app').innerHTML=page()}
+function setApp(v){S.app=v;render();toTop()}
+function toTop(){scrollTo(0,0);const s=document.querySelector('.scroll');if(s)s.scrollTop=0}
+function go(v){S.hist.push(S.v);S.v=v;render();toTop()}
+function back(){S.v=S.hist.pop()||(S.role==='farmer'?'farmerHome':'buyerBrowse');render()}
+function tab(v){S.hist=[];S.v=v;render();toTop()}
+function enter(r){S.role=r;S.hist=[];S.v=r==='farmer'?'farmerHome':'buyerBrowse';render()}
+function setLang(l){S.lang=l;render()}
+function setCrop(k){S.crop=k;S.price=aiP(k);S.priceK=k;render()}
+function setPrice(p){S.price=p;render()}
+function qty(d){S.qty=Math.max(20,S.qty+d);render()}
+function setDel(d){S.del=d;render()}
+function setPay(p){S.pay=p;render()}
+function orderFrom(k){S.bk=k;go('orderPool')}
+function toast(m){S.toast=m;render();setTimeout(()=>{S.toast='';render()},1800)}
+function publish(){S.pub=true;S.v='farmerHome';S.hist=[];render();toast(t('published'))}
+function payNow(){S.stage=1;go('trackOrder')}
+function advance(){S.stage=Math.min(5,S.stage+1);render()}
+function pickPhoto(e){[...e.target.files].forEach(f=>{if(S.photos.length>=3)return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,900/Math.max(img.width,img.height)),w=Math.round(img.width*s),h=Math.round(img.height*s),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);if(S.photos.length<3)S.photos.push(c.toDataURL('image/jpeg',.8));render()};img.src=rd.result};rd.readAsDataURL(f)});e.target.value=''}
+function delPhoto(i){S.photos.splice(i,1);render()}
+function joinPool(){S.joined=true;render()}
+function gallery(){document.body.classList.add('gal');
+ const sc=[['landing',null,'01 Landing','Role split, trust, how it works'],['farmerHome','farmer','02 Farmer Home','Money, batch progress, AI tip'],['openBatch','farmer','03 Open Batch','Crop, yield, AI price with reason'],['netIncome','farmer','04 Net Income','Cost breakdown, publish'],['buyerBrowse','buyer','05 Buyer Browse','Local first batches'],['orderPool','buyer','06 Order and Pool','Multi farm, backup, handover'],['paymentHeld','buyer','07 Payment Held','bKash hold, refund rule'],['trackOrder','buyer','08 Track Order','Status and impact'],['bulkPool','buyer','09 Bulk Buyer Pool','Mess demand, AI pool join']];
+ const keep={v:S.v,role:S.role};let out='<div class="g-head"><h1>KrishiCo screens</h1><div class="lang" style="display:inline-flex;margin-top:8px"><button class="'+(S.lang==='en'?'on':'')+'" onclick="setLang(\'en\')">EN</button><button class="'+(S.lang==='bn'?'on':'')+'" onclick="setLang(\'bn\')">বাংলা</button></div></div><div class="g-grid">';
+ sc.forEach(s=>{S.v=s[0];S.role=s[1];out+='<div class="fw"><h4>'+s[2]+'</h4><p>'+s[3]+'</p><div class="frame"><div class="scroll">'+pageF()+'</div>'+nav()+'</div></div>'});
+ S.v=keep.v;S.role=keep.role;document.getElementById('app').innerHTML=out}
+const m=location.hash.match(/l=(en|bn)/);if(m)S.lang=m[1];
+const mv=location.hash.match(/v=(\w+)/);if(mv&&V[mv[1]]){S.v=mv[1];const mr=location.hash.match(/r=(f|b)/);S.role=mr?(mr[1]==='f'?'farmer':'buyer'):(['landing'].includes(S.v)?null:'farmer')}
+if(/app/.test(location.hash)&&!/gallery/.test(location.hash))S.app=true;
+addEventListener('hashchange',render);addEventListener('resize',()=>{if(S.app)render()});
+render();
+</script>
+</body>
+</html>
