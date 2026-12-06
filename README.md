@@ -48,6 +48,8 @@ The price module is designed to read the daily price reports published by the De
 
 One HTML file with plain JavaScript and CSS, inline icons, and no external requests, so it works on slow connections and can be opened offline.
 
+## AI and API use
+Claude was used in prototyping. No API was used in the prototype.
 ## License
 
 MIT. See `LICENSE`.
